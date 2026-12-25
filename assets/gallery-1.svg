@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <radialGradient id="bg1" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#2B2219"/>
+      <stop offset="100%" stop-color="#13100D"/>
+    </radialGradient>
+    <linearGradient id="gold1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2DEB0"/>
+      <stop offset="50%" stop-color="#C8A262"/>
+      <stop offset="100%" stop-color="#8C6B3B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg1)"/>
+  <path d="M120 880 V340 C120 185 245 80 400 80 C555 80 680 185 680 340 V880 Z" stroke="url(#gold1)" stroke-opacity="0.45" stroke-width="1.6"/>
+  <rect x="44" y="44" width="712" height="912" rx="12" stroke="url(#gold1)" stroke-opacity="0.28" stroke-width="1.2"/>
+  <circle cx="348" cy="430" r="106" stroke="url(#gold1)" stroke-width="2.4"/>
+  <circle cx="452" cy="430" r="106" stroke="#F7EFE2" stroke-opacity="0.65" stroke-width="1.6"/>
+  <path d="M400 205 L412 242 L450 254 L412 266 L400 304 L388 266 L350 254 L388 242 Z" fill="url(#gold1)" fill-opacity="0.8"/>
+  <text x="400" y="645" text-anchor="middle" font-family="Georgia, serif" font-size="30" letter-spacing="5" fill="#F2DEB0">PERTUNANGAN</text>
+  <text x="400" y="695" text-anchor="middle" font-family="sans-serif" font-size="16" letter-spacing="2" fill="#B8AC9B">Ganti foto di assets/gallery-1.svg</text>
+</svg>

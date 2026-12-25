@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amplop Digital — Fery &amp; Dila</title>
+  <meta name="description" content="Informasi Transfer Bank dan DANA untuk Undangan Pernikahan Fery &amp; Dila" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <div class="ambient-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+  <canvas id="goldDust" class="gold-dust-canvas" aria-hidden="true"></canvas>
+  <div id="cursorHalo" class="cursor-halo" aria-hidden="true"></div>
+  <div id="pageVeil" class="page-veil" aria-hidden="true"></div>
+
+  <!-- Audio Latar (tersambung otomatis dari index.html) -->
+  <audio id="bgMusic" src="assets/music/beautiful-in-white.mp3" loop preload="auto"></audio>
+
+  <!-- Header Royal Gelap (Tanpa Navbar) -->
+  <header class="gift-hero-royal">
+    <div class="container narrow">
+      <div class="back-row reveal">
+        <a href="index.html?open=1#amplop" class="back-link back-link-royal page-transition-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M19 12H5M5 12L11 6M5 12L11 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+          <span>Kembali ke Undangan</span>
+        </a>
+      </div>
+
+      <div class="gift-page-header reveal">
+        <div class="monogram-badge monogram-royal" data-bind="monogram">F &amp; D</div>
+        <p class="eyebrow eyebrow-gold">Tanda Kasih</p>
+        <h1 class="section-title gold-foil-text">Amplop Digital</h1>
+        <p class="section-subtitle gift-hero-subtitle">
+          Tanpa mengurangi rasa hormat, bagi Bapak/Ibu/Saudara/i yang berhalangan hadir atau ingin menyampaikan tanda
+          kasih secara non-tunai, dapat melalui rekening bank atau dompet digital DANA berikut.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrapper gift-page">
+    <div class="container narrow">
+      <!-- Bagian Transfer Bank & DANA (Sebaris) -->
+      <section class="gift-section reveal" aria-labelledby="bankHeading">
+        <div class="gift-group-label" id="bankHeading">
+          <span>Transfer Bank &amp; DANA</span>
+        </div>
+        <div class="bank-grid" id="bankList"></div>
+      </section>
+
+      <!-- Bagian Alamat Kado Fisik -->
+      <section class="gift-section" id="addressSection" hidden aria-labelledby="addressHeading">
+        <div class="gift-group-label" id="addressHeading">
+          <span>Pengiriman Kado</span>
+        </div>
+        <div class="card address-card" id="addressCard"></div>
+      </section>
+
+      <!-- Konfirmasi Transfer via WhatsApp (Fery & Dila) -->
+      <section class="gift-section reveal">
+        <div class="card confirm-card luxury-frame">
+          <h2 class="confirm-title">Konfirmasi Pengiriman</h2>
+          <p class="confirm-desc">
+            Setelah melakukan transaksi, Anda dapat mengirimkan konfirmasi singkat melalui WhatsApp Fery atau Dila agar
+            kami dapat mengucapkan terima kasih secara langsung.
+          </p>
+          <form id="confirmTransferForm" class="confirm-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="donorName">Nama Pengirim</label>
+                <input type="text" id="donorName" placeholder="Nama Anda" required />
+              </div>
+              <div class="form-group">
+                <label for="transferChannel">Tujuan Transfer</label>
+                <select id="transferChannel" required></select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="transferProof">Bukti Transfer (Opsional)</label>
+              <div class="file-upload-box" id="proofUploadBox">
+                <input type="file" id="transferProof" accept="image/*" hidden />
+                <label for="transferProof" class="file-upload-label">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 16V8M12 8L8.5 11.5M12 8L15.5 11.5" stroke="currentColor" stroke-width="1.6"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M4 16.5V18C4 19.1 4.9 20 6 20H18C19.1 20 20 19.1 20 18V16.5" stroke="currentColor"
+                      stroke-width="1.6" stroke-linecap="round" />
+                  </svg>
+                  <span id="proofFileText">Pilih foto bukti transfer (JPG / PNG)</span>
+                </label>
+                <div class="proof-preview" id="proofPreview" hidden>
+                  <img id="proofPreviewImg" src="" alt="Preview bukti transfer" />
+                  <button type="button" id="removeProofBtn" class="proof-remove"
+                    aria-label="Hapus foto">&times;</button>
+                </div>
+              </div>
+              <small class="form-hint">*Foto ini hanya untuk pengecekan. Setelah klik tombol WA di bawah, silakan kirim
+                fotonya di chat WhatsApp.</small>
+            </div>
+            <div class="form-group">
+              <label for="donorNote">Catatan Singkat (Opsional)</label>
+              <input type="text" id="donorNote" placeholder="Contoh: Selamat menempuh hidup baru" />
+            </div>
+            <div class="form-row">
+              <button type="button" class="btn btn-outline wa-confirm-btn" data-target="6283879942492" data-name="Fery">
+                Konfirmasi WA Fery
+              </button>
+              <button type="button" class="btn btn-outline wa-confirm-btn" data-target="6283836954882" data-name="Dila">
+                Konfirmasi WA Dila
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <footer class="footer compact-footer">
+        <h3 class="footer-names gold-foil-text" data-bind="coupleNames">Fery &amp; Dila</h3>
+        <p class="footer-copy">Terima kasih atas doa dan perhatian Anda</p>
+      </footer>
+    </div>
+  </main>
+
+  <!-- KONTROL MUSIK MENGAMBANG (Tersinkronisasi dengan index.html) -->
+  <div class="audio-dock" aria-label="Kontrol musik latar">
+    <button id="audioToggle" class="audio-pill" type="button" aria-label="Putar atau hentikan Beautiful in White"
+      aria-pressed="false">
+      <span class="audio-disc" aria-hidden="true">♪</span>
+      <span class="audio-meta">
+        <span class="audio-title" id="audioTitleLabel">Beautiful in White</span>
+        <span class="audio-status" id="audioStatusLabel">Menghubungkan...</span>
+      </span>
+      <span class="audio-bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+    </button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/hadiah.js"></script>
+</body>
+
+</html>

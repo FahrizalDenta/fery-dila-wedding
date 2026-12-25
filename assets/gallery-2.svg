@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <radialGradient id="bg2" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#271F17"/>
+      <stop offset="100%" stop-color="#120F0C"/>
+    </radialGradient>
+    <linearGradient id="gold2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5E2B8"/>
+      <stop offset="50%" stop-color="#C9A364"/>
+      <stop offset="100%" stop-color="#8A6838"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg2)"/>
+  <rect x="44" y="44" width="712" height="912" rx="12" stroke="url(#gold2)" stroke-opacity="0.3" stroke-width="1.2"/>
+  <circle cx="400" cy="410" r="190" stroke="url(#gold2)" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="4 8"/>
+  <path d="M400 545 C400 410, 295 350, 295 275 C295 235, 330 212, 362 226 C382 235, 395 252, 400 270 C405 252, 418 235, 438 226 C470 212, 505 235, 505 275 C505 350, 400 410, 400 545 Z" stroke="url(#gold2)" stroke-width="2.2" fill="url(#gold2)" fill-opacity="0.14"/>
+  <text x="400" y="645" text-anchor="middle" font-family="Georgia, serif" font-size="30" letter-spacing="5" fill="#F2DEB0">KISAH KAMI</text>
+  <text x="400" y="695" text-anchor="middle" font-family="sans-serif" font-size="16" letter-spacing="2" fill="#B8AC9B">Ganti foto di assets/gallery-2.svg</text>
+</svg>

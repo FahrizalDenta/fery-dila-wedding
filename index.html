@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wedding of Fery &amp; Dila</title>
+  <meta name="description" content="Undangan Pernikahan Digital Fery &amp; Dila — Senin, 11 Januari 2027" />
+
+  <!-- Google Fonts: Cinzel (Royal Display), Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="cover-locked">
+  <!-- Partikel Emas, Cahaya Lilin, Halo Kursor & Garis Progres Halus (Tanpa Navbar) -->
+  <div class="ambient-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+  <canvas id="goldDust" class="gold-dust-canvas" aria-hidden="true"></canvas>
+  <div id="cursorHalo" class="cursor-halo" aria-hidden="true"></div>
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+  <div id="pageVeil" class="page-veil" aria-hidden="true"></div>
+
+  <!-- Import Lagu Latar: Beautiful in White (assets/music/beautiful-in-white.mp3) -->
+  <audio id="bgMusic" src="assets/music/beautiful-in-white.mp3" loop preload="auto"></audio>
+  <div id="ytPlayerMount" class="yt-hidden-mount" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       COVER UNDANGAN TIRAI BELUDRU (Tanpa Navbar)
+       ========================================================= -->
+  <div id="cover" class="cover-overlay" aria-modal="true" role="dialog">
+    <div class="cover-curtain cover-curtain-left" aria-hidden="true"></div>
+    <div class="cover-curtain cover-curtain-right" aria-hidden="true"></div>
+
+    <div class="cover-card royal-arch-card">
+      <!-- Ornamen Sudut Emas -->
+      <svg class="corner-ornament tl" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+        <path d="M4 56V16C4 9.4 9.4 4 16 4H56" stroke="currentColor" stroke-width="1.2" />
+        <path d="M12 36V18C12 14.7 14.7 12 18 12H36" stroke="currentColor" stroke-opacity="0.5" stroke-width="1" />
+        <circle cx="16" cy="16" r="2.2" fill="currentColor" />
+      </svg>
+      <svg class="corner-ornament tr" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+        <path d="M4 56V16C4 9.4 9.4 4 16 4H56" stroke="currentColor" stroke-width="1.2" />
+        <path d="M12 36V18C12 14.7 14.7 12 18 12H36" stroke="currentColor" stroke-opacity="0.5" stroke-width="1" />
+        <circle cx="16" cy="16" r="2.2" fill="currentColor" />
+      </svg>
+      <svg class="corner-ornament bl" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+        <path d="M4 56V16C4 9.4 9.4 4 16 4H56" stroke="currentColor" stroke-width="1.2" />
+        <path d="M12 36V18C12 14.7 14.7 12 18 12H36" stroke="currentColor" stroke-opacity="0.5" stroke-width="1" />
+        <circle cx="16" cy="16" r="2.2" fill="currentColor" />
+      </svg>
+      <svg class="corner-ornament br" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+        <path d="M4 56V16C4 9.4 9.4 4 16 4H56" stroke="currentColor" stroke-width="1.2" />
+        <path d="M12 36V18C12 14.7 14.7 12 18 12H36" stroke="currentColor" stroke-opacity="0.5" stroke-width="1" />
+        <circle cx="16" cy="16" r="2.2" fill="currentColor" />
+      </svg>
+
+      <div class="wax-seal-wrap" aria-hidden="true">
+        <svg class="crest-ring" viewBox="0 0 120 120" fill="none">
+          <circle cx="60" cy="60" r="54" stroke="currentColor" stroke-opacity="0.55" stroke-width="0.9"
+            stroke-dasharray="3 5" />
+          <circle cx="60" cy="60" r="46" stroke="currentColor" stroke-opacity="0.3" stroke-width="0.8" />
+          <path d="M60 3L63 11L60 14L57 11L60 3Z" fill="currentColor" />
+          <path d="M60 117L63 109L60 106L57 109L60 117Z" fill="currentColor" />
+          <path d="M3 60L11 57L14 60L11 63L3 60Z" fill="currentColor" fill-opacity="0.65" />
+          <path d="M117 60L109 57L106 60L109 63L117 60Z" fill="currentColor" fill-opacity="0.65" />
+        </svg>
+        <div class="wax-seal" data-bind="monogram">F &amp; D</div>
+      </div>
+
+      <p class="eyebrow eyebrow-gold">The Wedding Invitation</p>
+      <h2 class="cover-names gold-foil-text" data-bind="coupleNames">Fery &amp; Dila</h2>
+      <p class="cover-date" data-bind="weddingDate">Senin, 11 Januari 2027</p>
+
+      <div class="guest-box guest-box-royal">
+        <span class="guest-label">Kepada Yth. Bapak/Ibu/Saudara/i</span>
+        <strong id="guestName" class="guest-name">Tamu Undangan</strong>
+      </div>
+
+      <button id="openInvitationBtn" class="btn btn-gold btn-luxe" type="button">
+        <span>Buka Undangan</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       KONTEN UTAMA UNDANGAN (Tanpa Navbar)
+       ========================================================= -->
+  <main id="mainContent" class="page-wrapper">
+    <!-- 1. ROYAL HERO SECTION -->
+    <section class="hero hero-royal section">
+      <div class="hero-halo" aria-hidden="true"></div>
+      <div class="hero-side-label left" aria-hidden="true">11 • I • 2027</div>
+      <div class="hero-side-label right" aria-hidden="true" data-bind="city">SEMARANG</div>
+      <div class="hero-arch-backdrop" id="heroArchParallax" aria-hidden="true">
+        <svg viewBox="0 0 520 680" fill="none">
+          <path d="M40 660V260C40 138.5 138.5 40 260 40C381.5 40 480 138.5 480 260V660" stroke="currentColor"
+            stroke-opacity="0.26" stroke-width="1.2" />
+          <path d="M62 660V264C62 154.6 150.6 66 260 66C369.4 66 458 154.6 458 264V660" stroke="currentColor"
+            stroke-opacity="0.14" stroke-width="1" stroke-dasharray="4 6" />
+          <circle cx="260" cy="240" r="195" stroke="currentColor" stroke-opacity="0.08" stroke-width="1"
+            stroke-dasharray="2 10" />
+        </svg>
+      </div>
+      <!-- Ranting Daun Zaitun Emas -->
+      <svg class="botanical-corner left" viewBox="0 0 180 240" fill="none" aria-hidden="true">
+        <path d="M20 220C45 160 80 110 140 40" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2" />
+        <path d="M64 150C40 130 35 104 54 90C68 108 72 132 64 150Z" fill="currentColor" fill-opacity="0.14"
+          stroke="currentColor" stroke-opacity="0.4" />
+        <path d="M98 104C78 86 76 62 94 50C106 66 108 86 98 104Z" fill="currentColor" fill-opacity="0.14"
+          stroke="currentColor" stroke-opacity="0.4" />
+        <path d="M84 128C110 124 134 134 140 156C116 158 96 146 84 128Z" fill="currentColor" fill-opacity="0.12"
+          stroke="currentColor" stroke-opacity="0.38" />
+      </svg>
+      <svg class="botanical-corner right" viewBox="0 0 180 240" fill="none" aria-hidden="true">
+        <path d="M20 220C45 160 80 110 140 40" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2" />
+        <path d="M64 150C40 130 35 104 54 90C68 108 72 132 64 150Z" fill="currentColor" fill-opacity="0.14"
+          stroke="currentColor" stroke-opacity="0.4" />
+        <path d="M98 104C78 86 76 62 94 50C106 66 108 86 98 104Z" fill="currentColor" fill-opacity="0.14"
+          stroke="currentColor" stroke-opacity="0.4" />
+        <path d="M84 128C110 124 134 134 140 156C116 158 96 146 84 128Z" fill="currentColor" fill-opacity="0.12"
+          stroke="currentColor" stroke-opacity="0.38" />
+      </svg>
+
+      <div class="container hero-inner">
+        <div class="hero-crest hero-anim" style="--d: 0.08s" aria-hidden="true">
+          <svg class="crest-ring slow" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="56" stroke="currentColor" stroke-opacity="0.48" stroke-width="0.9"
+              stroke-dasharray="2 6" />
+            <circle cx="60" cy="60" r="47" stroke="currentColor" stroke-opacity="0.24" stroke-width="0.8" />
+          </svg>
+          <div class="monogram-badge monogram-royal" data-bind="monogram">F &amp; D</div>
+        </div>
+
+        <p class="eyebrow eyebrow-gold hero-anim" style="--d: 0.18s">Walimatul Ursy</p>
+        <h2 class="hero-title gold-foil-text hero-anim" style="--d: 0.3s" data-bind="coupleNames">Fery &amp; Dila
+        </h2>
+        <p class="hero-meta hero-meta-royal hero-anim" style="--d: 0.42s">
+          <span data-bind="weddingDate">Senin, 11 Januari 2027</span>
+          <span class="dot-sep" aria-hidden="true">✦</span>
+          <span data-bind="city">Semarang</span>
+        </p>
+
+        <!-- Hitung Mundur -->
+        <div class="countdown countdown-royal hero-anim" style="--d: 0.54s" id="countdown"
+          aria-label="Hitung mundur hari pernikahan">
+          <div class="countdown-item">
+            <span class="countdown-num" id="cdDays">00</span>
+            <span class="countdown-label">Hari</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-num" id="cdHours">00</span>
+            <span class="countdown-label">Jam</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-num" id="cdMinutes">00</span>
+            <span class="countdown-label">Menit</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-num" id="cdSeconds">00</span>
+            <span class="countdown-label">Detik</span>
+          </div>
+        </div>
+
+        <a href="#acara" class="scroll-cue scroll-cue-royal hero-anim" style="--d: 0.68s"
+          aria-label="Gulir ke detail acara">
+          <span>Lihat Detail Acara</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 5V19M12 19L6 13M12 19L18 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Pita Tipografi Dekoratif (Bukan Navbar) -->
+      <div class="luxury-marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>THE WEDDING OF FERY &amp; DILA</span>
+          <span>✦</span>
+          <span>11 JANUARI 2027</span>
+          <span>✦</span>
+          <span>AKAD NIKAH &amp; RESEPSI</span>
+          <span>✦</span>
+          <span>SEMARANG</span>
+          <span>✦</span>
+          <span>THE WEDDING OF FERY &amp; DILA</span>
+          <span>✦</span>
+          <span>11 JANUARI 2027</span>
+          <span>✦</span>
+          <span>AKAD NIKAH &amp; RESEPSI</span>
+          <span>✦</span>
+          <span>SEMARANG</span>
+          <span>✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. KUTIPAN / DOA -->
+    <section class="quote-section section reveal">
+      <div class="container narrow">
+        <div class="quote-frame luxury-frame">
+          <svg class="floral-divider draw-svg" viewBox="0 0 240 28" fill="none" aria-hidden="true">
+            <path d="M10 14H98M142 14H230" stroke="currentColor" stroke-opacity="0.45" stroke-width="1" />
+            <path d="M120 4L123 11L130 14L123 17L120 24L117 17L110 14L117 11L120 4Z" stroke="currentColor"
+              stroke-width="1.2" />
+          </svg>
+          <blockquote class="quote-text" data-bind="quoteText"></blockquote>
+          <cite class="quote-source" data-bind="quoteSource"></cite>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI -->
+    <section class="couple-section section reveal" id="mempelai">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow eyebrow-gold">Bismillahirrahmanirrahim</p>
+          <h2 class="section-title gold-foil-text">Mempelai Berbahagia</h2>
+          <p class="section-subtitle">
+            Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:
+          </p>
+        </div>
+
+        <div class="couple-grid">
+          <article class="couple-card arch-card luxury-frame interactive-glow reveal-child" style="--stagger: 80ms">
+            <div class="medallion-halo" aria-hidden="true">
+              <div class="couple-medallion" id="groomInitial">F</div>
+            </div>
+            <span class="couple-role">Mempelai Pria</span>
+            <h3 class="couple-fullname gold-foil-text" id="groomFullName"></h3>
+            <p class="couple-parents">
+              <span id="groomChildOrder"></span><br />
+              <strong id="groomParents"></strong>
+            </p>
+            <a id="groomIg" class="text-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+          </article>
+
+          <div class="couple-rings-emblem" aria-hidden="true">
+            <svg viewBox="0 0 84 64" fill="none">
+              <circle cx="32" cy="34" r="18" stroke="currentColor" stroke-width="1.5" />
+              <circle cx="52" cy="34" r="18" stroke="currentColor" stroke-opacity="0.72" stroke-width="1.5" />
+              <path d="M42 6L44.5 12.5L51 15L44.5 17.5L42 24L39.5 17.5L33 15L39.5 12.5L42 6Z" fill="currentColor" />
+            </svg>
+          </div>
+
+          <article class="couple-card arch-card luxury-frame interactive-glow reveal-child" style="--stagger: 220ms">
+            <div class="medallion-halo" aria-hidden="true">
+              <div class="couple-medallion" id="brideInitial">D</div>
+            </div>
+            <span class="couple-role">Mempelai Wanita</span>
+            <h3 class="couple-fullname gold-foil-text" id="brideFullName"></h3>
+            <p class="couple-parents">
+              <span id="brideChildOrder"></span><br />
+              <strong id="brideParents"></strong>
+            </p>
+            <a id="brideIg" class="text-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. KISAH CINTA -->
+    <section class="story-section section reveal" id="kisah">
+      <div class="container narrow">
+        <div class="section-header">
+          <p class="eyebrow eyebrow-gold">Our Journey</p>
+          <h2 class="section-title gold-foil-text">Kisah Perjalanan</h2>
+          <p class="section-subtitle">
+            Setiap langkah membawa kami lebih dekat pada janji suci yang penuh syukur.
+          </p>
+        </div>
+
+        <div class="story-timeline" id="storyTimeline"></div>
+      </div>
+    </section>
+
+    <!-- 5. RANGKAIAN ACARA -->
+    <section class="events-section section reveal" id="acara">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow eyebrow-gold">Save The Date</p>
+          <h2 class="section-title gold-foil-text">Rangkaian Acara</h2>
+          <p class="section-subtitle">
+            Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk
+            memberikan doa restu.
+          </p>
+        </div>
+
+        <div class="events-grid" id="eventsGrid"></div>
+        <div class="dresscode-strip reveal-child" id="dressCodeBox" hidden style="--stagger: 260ms"></div>
+      </div>
+    </section>
+
+    <!-- 6. GALERI FOTO RINGKAS -->
+    <section class="gallery-section section reveal" id="galeri">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow eyebrow-gold">Moments</p>
+          <h2 class="section-title gold-foil-text">Galeri Foto</h2>
+          <p class="section-subtitle">
+            Potret sederhana kebersamaan kami menuju lembaran baru.
+          </p>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- 7. AMPLOP DIGITAL -->
+    <section class="gift-cta-section section reveal" id="amplop">
+      <div class="container narrow">
+        <div class="gift-cta-card royal-card rotating-gold-border interactive-glow">
+          <p class="eyebrow eyebrow-gold">Tanda Kasih</p>
+          <h2 class="section-title gold-foil-text">Amplop Digital</h2>
+          <p class="section-subtitle">
+            Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika Anda ingin mengirimkan tanda
+            kasih secara non-tunai melalui transfer bank atau DANA, silakan kunjungi halaman khusus berikut.
+          </p>
+          <a href="hadiah.html" class="btn btn-gold btn-luxe page-transition-link">
+            <span>Buka Info Rekening &amp; DANA</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. RSVP & UCAPAN (Digabung dalam 1 Kartu) -->
+    <section class="rsvp-section section reveal" id="ucapan">
+      <div class="container narrow">
+        <div class="section-header">
+          <p class="eyebrow eyebrow-gold">RSVP &amp; Wishes</p>
+          <h2 class="section-title gold-foil-text">Konfirmasi &amp; Doa Restu</h2>
+          <p class="section-subtitle">
+            Kirimkan konfirmasi kehadiran serta doa terbaik Anda untuk kedua mempelai.
+          </p>
+        </div>
+
+        <div class="card luxury-frame rsvp-combined-card">
+          <form id="rsvpForm" class="rsvp-form-inner">
+            <div class="form-group">
+              <label for="senderName">Nama Lengkap</label>
+              <input type="text" id="senderName" name="senderName" placeholder="Contoh: Budi Santoso" required />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="attendance">Konfirmasi Kehadiran</label>
+                <select id="attendance" name="attendance" required>
+                  <option value="Hadir">InsyaAllah Hadir</option>
+                  <option value="Tidak Hadir">Berhalangan Hadir</option>
+                  <option value="Masih Ragu">Masih Ragu</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="guestCount">Jumlah Tamu</label>
+                <select id="guestCount" name="guestCount">
+                  <option value="1 Orang">1 Orang</option>
+                  <option value="2 Orang">2 Orang</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="wishMessage">Ucapan &amp; Doa</label>
+              <textarea id="wishMessage" name="wishMessage" rows="3"
+                placeholder="Tuliskan doa dan ucapan hangat untuk mempelai..." required></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-outline full-width">Kirim Ucapan</button>
+              <div class="form-row full-width">
+                <button type="button" class="btn btn-outline rsvp-wa-btn" data-target="6283879942492" data-name="Fery">
+                  Konfirmasi WA Fery
+                </button>
+                <button type="button" class="btn btn-outline rsvp-wa-btn" data-target="6283836954882" data-name="Dila">
+                  Konfirmasi WA Dila
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <hr class="rsvp-divider" />
+
+          <div class="wishes-scroll-wrap">
+            <div class="wishes-list" id="wishesList" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER ROYAL -->
+    <footer class="footer footer-royal section">
+      <div class="container narrow">
+        <div class="monogram-badge monogram-royal" data-bind="monogram">F &amp; D</div>
+        <p class="footer-note">
+          Merupakan suatu kebahagiaan apabila Anda berkenan hadir dan memberikan doa restu.
+        </p>
+        <h3 class="footer-names gold-foil-text" data-bind="coupleNames">Fery &amp; Dila</h3>
+        <p class="footer-copy">Terima Kasih</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- LIGHTBOX GALERI -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog">
+    <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Tutup foto">&times;</button>
+    <button type="button" id="lightboxPrev" class="lightbox-nav prev" aria-label="Foto sebelumnya">&#8249;</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button type="button" id="lightboxNext" class="lightbox-nav next" aria-label="Foto berikutnya">&#8250;</button>
+  </div>
+
+  <!-- KONTROL MUSIK MENGAMBANG (Beautiful in White) -->
+  <div class="audio-dock" aria-label="Kontrol musik latar">
+    <button id="audioToggle" class="audio-pill" type="button" aria-label="Putar atau hentikan Beautiful in White"
+      aria-pressed="false">
+      <span class="audio-disc" aria-hidden="true">♪</span>
+      <span class="audio-meta">
+        <span class="audio-title" id="audioTitleLabel">Beautiful in White</span>
+        <span class="audio-status" id="audioStatusLabel">Ketuk untuk memutar</span>
+      </span>
+      <span class="audio-bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+    </button>
+  </div>
+
+  <!-- TOAST NOTIFIKASI -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

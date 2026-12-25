@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <radialGradient id="bg3" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#292118"/>
+      <stop offset="100%" stop-color="#14110E"/>
+    </radialGradient>
+    <linearGradient id="gold3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5E2B8"/>
+      <stop offset="50%" stop-color="#C9A364"/>
+      <stop offset="100%" stop-color="#8A6838"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg3)"/>
+  <rect x="44" y="44" width="712" height="912" rx="12" stroke="url(#gold3)" stroke-opacity="0.3" stroke-width="1.2"/>
+  <path d="M400 225 V545" stroke="url(#gold3)" stroke-width="1.8"/>
+  <path d="M400 295 C345 275, 305 308, 316 355 C352 355, 384 328, 400 295 Z" fill="url(#gold3)" fill-opacity="0.22" stroke="url(#gold3)" stroke-width="1.6"/>
+  <path d="M400 365 C455 345, 495 378, 484 425 C448 425, 416 398, 400 365 Z" fill="url(#gold3)" fill-opacity="0.22" stroke="url(#gold3)" stroke-width="1.6"/>
+  <path d="M400 435 C345 415, 305 448, 316 495 C352 495, 384 468, 400 435 Z" fill="url(#gold3)" fill-opacity="0.22" stroke="url(#gold3)" stroke-width="1.6"/>
+  <text x="400" y="645" text-anchor="middle" font-family="Georgia, serif" font-size="30" letter-spacing="5" fill="#F2DEB0">JANJI SUCI</text>
+  <text x="400" y="695" text-anchor="middle" font-family="sans-serif" font-size="16" letter-spacing="2" fill="#B8AC9B">Ganti foto di assets/gallery-3.svg</text>
+</svg>
